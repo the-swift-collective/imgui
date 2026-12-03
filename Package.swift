@@ -114,6 +114,9 @@ let package = Package(
       ],
       linkerSettings: [
         .linkedLibrary("opengl32", .when(platforms: [.windows])),
+        .linkedLibrary("gdi32", .when(platforms: [.windows])),
+        .linkedLibrary("shell32", .when(platforms: [.windows])),
+        .linkedLibrary("user32", .when(platforms: [.windows])),
         .linkedLibrary("glut", .when(platforms: [.linux, .openbsd])),
         .linkedLibrary("GL", .when(platforms: [.linux, .openbsd])),
         .linkedLibrary("GLU", .when(platforms: [.linux, .openbsd])),
