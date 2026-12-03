@@ -3,6 +3,16 @@
 import Foundation
 import PackageDescription
 
+// static unless SWIFT_COLLECTIVE_DYNAMIC_LIBRARIES=1, which a host linking this into several
+// dynamic libraries sets so they share one copy instead of each carrying its own
+// windows stays static since a dynamic c library there exports nothing
+#if os(Windows)
+  let sharedLinkage: Product.Library.LibraryType? = nil
+#else
+  let sharedLinkage: Product.Library.LibraryType? =
+    ProcessInfo.processInfo.environment["SWIFT_COLLECTIVE_DYNAMIC_LIBRARIES"] == "1" ? .dynamic : nil
+#endif
+
 let package = Package(
   name: "imgui",
   platforms: [
@@ -23,6 +33,7 @@ let package = Package(
     ),
     .library(
       name: "ImGui",
+      type: sharedLinkage,
       targets: ["ImGui"]
     ),
     .library(
@@ -43,7 +54,7 @@ let package = Package(
     ),
   ] + Arch.addPlatformProducts(),
   dependencies: [
-    .package(url: "https://github.com/the-swift-collective/zlib.git", from: "1.3.2")
+    .package(url: "https://github.com/the-swift-collective/zlib.git", from: "1.3.3")
   ],
   targets: [
     .target(
